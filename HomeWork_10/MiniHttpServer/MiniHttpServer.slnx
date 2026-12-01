@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MiniHttpServer.csproj" />
+  <Project Path="MiniHttpServer.ORM/MiniHttpServer.ORM.csproj" />
+  <Project Path="MiniHttpServer.Framework.UnitTests/MiniHttpServer.Framework.UnitTests.csproj" />
+</Solution>
