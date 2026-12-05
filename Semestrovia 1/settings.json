@@ -1,0 +1,4 @@
+{
+  "Server": { "Host": "127.0.0.1", "Port": 9999, "Path": "connection", "StaticRoot": "static" },
+  "ConnectionString": "Host=localhost;Port=5432;Database=orisdb;Username=wiki;Password=Change_this_Strong_Password_2026!"
+}

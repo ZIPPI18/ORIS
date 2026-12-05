@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Карты — Грешочки Wiki</title>
+    <link rel="stylesheet" href="/connection/Wiki/style.css">
+</head>
+<body>
+    <header class="top">
+        <a class="brand" href="/connection/">ГРЕШОЧКИ<span>WIKI</span></a>
+        <nav>
+            <a href="/connection/#about">Об игре</a>
+            <a href="/connection/#rules">Правила</a>
+            <a class="admin-link" href="/connection/Wiki/admin.html">Администратор</a>
+        </nav>
+    </header>
+    <main>
+        <section class="section dark-section">
+            <div class="section-head">
+                <p class="eyebrow">КОЛОДА</p>
+                <h1>Карты «Грешочков»</h1>
+                <p>Каталог карт и их особенностей.</p>
+            </div>
+            <form class="card-search" method="get" action="/connection/wiki/cardspage">
+                <input type="search" name="search" value="${model.Search}" placeholder="Найти карту по названию, типу, масти или эффекту">
+                <button type="submit">Найти</button>
+                <a href="/connection/wiki/cardspage">Сбросить</a>
+            </form>
+            <div class="cards-grid">
+                $if(model.HasCards)
+                    $foreach(model.Cards)
+                    <article class="game-card">
+                        <span class="tag">${item.CardType} · ${item.Suit}</span>
+                        <h3>${item.Name}</h3>
+                        <p>${item.Effect}</p>
+                        $if(item.Value)
+                        <span class="tag">Значение: ${item.Value}</span>
+                        $endif
+                    </article>
+                    $endforeach
+                $else
+                    <p class="muted">Карта не найдена.</p>
+                $endif
+            </div>
+        </section>
+    </main>
+    <footer>
+        <span>ГРЕШОЧКИ · WIKI</span>
+        <a href="/connection/">← На главную</a>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Грешочки — Wiki</title>
+    <link rel="stylesheet" href="/connection/Wiki/style.css">
+</head>
+<body>
+    <header class="top">
+        <a class="brand" href="/connection/">ГРЕШОЧКИ<span>WIKI</span></a>
+        <nav>
+            <a href="#about">Об игре</a>
+            <a href="/connection/wiki/cardspage">Карты</a>
+            <a href="#rules">Правила</a>
+            <a class="admin-link" href="/connection/Wiki/admin.html">Администратор</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">КАРТОЧНАЯ ИГРА · 3–6 ИГРОКОВ</p>
+                <h1>Добро пожаловать<br>в мир <em>Грешочков</em></h1>
+                <p>Весёлая карточная игра, в которой нужно избавиться от карт грехов и обнулить свой уровень порока. Но будьте готовы: ответочка может прилететь в любой момент.</p>
+                <a class="button" href="#rules">Узнать правила <span>↗</span></a>
+            </div>
+            <div class="hero-art">
+                <div class="card-art red">VII<small>ГРЕХ</small></div>
+                <div class="card-art cream">✦<small>НИМБ</small></div>
+                <div class="card-art black">♠<small>ПОРЧА</small></div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="section-head">
+                <p class="eyebrow">01 / ЗНАКОМСТВО</p>
+                <h2>Что такое «Грешочки»?</h2>
+            </div>
+            <div class="description-grid">
+                $if(model.HasDescriptions)
+                    $foreach(model.Descriptions)
+                    <article class="description-card">
+                        <h3>${item.Title}</h3>
+                        <p>${item.ShortDescription}</p>
+                        <p>${item.Content}</p>
+                    </article>
+                    $endforeach
+                $else
+                    <p class="muted">Описание игры пока не добавлено.</p>
+                $endif
+            </div>
+            <div class="facts">
+                <div><b>3–6</b><span>игроков</span></div>
+                <div><b>52</b><span>карты в колоде</span></div>
+                <div><b>6</b><span>максимум порока</span></div>
+            </div>
+        </section>
+
+        <section id="rules" class="section">
+            <div class="section-head">
+                <p class="eyebrow">02 / ПРАВИЛА</p>
+                <h2>Как играть</h2>
+                <p>Несколько простых шагов — и грешные игры начинаются.</p>
+            </div>
+            <div class="rules-list">
+                $if(model.HasRules)
+                    $foreach(model.Rules)
+                    <article class="rule-card">
+                        <span class="rule-number">${item.StepNumber}</span>
+                        <div>
+                            <h3>${item.Title}</h3>
+                            <p>${item.Description}</p>
+                        </div>
+                    </article>
+                    $endforeach
+                $else
+                    <p class="muted">Правила пока не добавлены.</p>
+                $endif
+            </div>
+            <a class="button" href="/connection/wiki/cardspage">Посмотреть все карты <span>↗</span></a>
+        </section>
+    </main>
+    <footer>
+        <span>ГРЕШОЧКИ · WIKI</span>
+        <span>Справочный сайт настольной игры</span>
+    </footer>
+</body>
+</html>
