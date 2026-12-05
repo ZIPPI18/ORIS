@@ -16,7 +16,7 @@
 
 После запуска открыть `http://localhost:9999/connection/`. Админ-панель: `http://localhost:9999/connection/Wiki/admin.html`.
 
-База PostgreSQL и начальные данные создаются скриптом `Database/OrisDb.sql` при первом создании тома. Для повторной инициализации можно выполнить `docker compose down -v`, затем `docker compose up --build` (удалит данные базы).
+База PostgreSQL и начальные данные создаются скриптом `Database/OrisDb.sql` при первом создании тома.
 
 Данные демо-администратора:
 - Логин: `admin`
